@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HTML5 Features Showcase</title>
+    <meta name="description" content="Small demo of many HTML5 elements & APIs" />
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 1.2rem; line-height: 1.45; }
+        header, nav, main, aside, footer, section, article { display: block; }
+        header { border-bottom: 1px solid #ddd; padding-bottom: .6rem; margin-bottom: 1rem; }
+        nav a { margin-right: .6rem; }
+        .grid { display: grid; grid-template-columns: 1fr 320px; gap: 1rem; align-items: start; }
+        .card { border: 1px solid #eee; padding: .8rem; border-radius: 6px; background: #fafafa; }
+        .dropzone { border: 2px dashed #bbb; padding: 1rem; text-align: center; min-height: 80px; }
+        .draggable { width: 80px; height: 40px; background: #48a; color: white; display: inline-flex; align-items:center; justify-content:center; cursor: move; border-radius:4px; }
+        canvas { width:100%; height:120px; border:1px solid #ddd; display:block; }
+        svg { width:100%; height:120px; display:block; }
+        footer { margin-top: 1rem; border-top: 1px solid #eee; padding-top: .6rem; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body itemscope itemtype="http://schema.org/WebPage">
+    <header>
+        <h1 itemprop="name">HTML5 Features Showcase</h1>
+        <p itemprop="description">A compact demo of semantic elements, new form inputs, multimedia, Canvas, SVG, Web Components, Drag & Drop, Storage, Geolocation and small APIs.</p>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#forms">Forms</a>
+            <a href="#media">Media</a>
+            <a href="#graphics">Graphics</a>
+            <a href="#apis">APIs</a>
+        </nav>
+    </header>
+
+    <main class="grid">
+        <section class="card" id="forms" itemprop="mainEntity">
+            <h2>Forms & Inputs</h2>
+            <form id="sampleForm">
+                <label>Full name
+                    <input name="name" type="text" placeholder="Jane Doe" required>
+                </label>
+                <br><br>
+                <label>Email
+                    <input name="email" type="email" placeholder="you@example.com" required>
+                </label>
+                <br><br>
+                <label>Birthday
+                    <input name="bday" type="date">
+                </label>
+                <br><br>
+                <label>Choose color
+                    <input name="favcolor" type="color" value="#0078D4">
+                </label>
+                <br><br>
+                <label>Phone
+                    <input name="phone" type="tel" placeholder="+1-555-555">
+                </label>
+                <br><br>
+                <label>Quantity
+                    <input name="qty" type="number" min="1" max="10" value="1">
+                </label>
+                <br><br>
+                <label>Search
+                    <input name="q" type="search" placeholder="Search...">
+                </label>
+                <br><br>
+                <label>Choose from list
+                    <input list="pets" name="pet">
+                    <datalist id="pets">
+                        <option value="Dog"><option value="Cat"><option value="Parrot">
+                    </datalist>
+                </label>
+                <br><br>
+                <label>Experience (meter)
+                    <meter value="0.7">70%</meter>
+                </label>
+                <br><br>
+                <label>Progress
+                    <progress id="formProgress" max="100" value="0">0%</progress>
+                </label>
+                <br><br>
+                <label>Result
+                    <output name="result" for="sampleForm">—</output>
+                </label>
+                <br><br>
+                <details>
+                    <summary>Advanced Options</summary>
+                    <label>Range
+                        <input name="level" id="level" type="range" min="0" max="100" value="50">
+                    </label>
+                </details>
+                <br>
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+            </form>
+
+            <template id="thankTpl">
+                <p><strong>Thanks!</strong> Saved <span class="u-name"></span> to localStorage.</p>
+            </template>
+
+        </section>
+
+        <aside class="card" aria-labelledby="apis" id="apis">
+            <h2>APIs & Small Demos</h2>
+
+            <section>
+                <h3>Local / Session Storage</h3>
+                <label>Save name to localStorage
+                    <input id="nameStorage" type="text" placeholder="Name">
+                </label>
+                <button id="saveName">Save</button>
+                <button id="clearName">Clear</button>
+                <div id="savedName" aria-live="polite"></div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h3>Geolocation</h3>
+                <button id="locBtn">Get Location</button>
+                <div id="locResult"></div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h3>Drag & Drop</h3>
+                <div class="draggable" draggable="true" id="dragMe" aria-grabbed="false">Drag me</div>
+                <div class="dropzone" id="dropZone">Drop here</div>
+            </section>
+        </aside>
+
+        <section class="card" id="media">
+            <h2>Multimedia</h2>
+            <p>Picture element with responsive sources:</p>
+            <picture>
+                <source media="(min-width:800px)" srcset="https://via.placeholder.com/800x200.png?text=Large+image">
+                <source media="(min-width:400px)" srcset="https://via.placeholder.com/400x100.png?text=Medium+image">
+                <img src="https://via.placeholder.com/320x80.png?text=Small+image" alt="Placeholder">
+            </picture>
+
+            <h3>Audio & Video</h3>
+            <audio controls aria-label="Audio sample">
+                <!-- Example only: no remote src included -->
+                Your browser does not support the audio element.
+            </audio>
+
+            <video controls width="480">
+                <!-- Example only: no remote src included -->
+                Your browser does not support the video element.
+            </video>
+
+        </section>
+
+        <section class="card" id="graphics">
+            <h2>Graphics: Canvas & SVG</h2>
+
+            <h3>Canvas</h3>
+            <canvas id="myCanvas" width="600" height="120" role="img" aria-label="Simple canvas drawing"></canvas>
+
+            <h3>Inline SVG</h3>
+            <svg viewBox="0 0 200 100" role="img" aria-label="SVG example">
+                <rect x="5" y="5" width="190" height="90" rx="8" fill="#fff" stroke="#ccc"></rect>
+                <circle cx="50" cy="50" r="28" fill="#48a"></circle>
+                <text x="100" y="56" font-size="18" text-anchor="middle" fill="#333">SVG</text>
+            </svg>
+
+            <h3>Contenteditable</h3>
+            <div contenteditable="true" class="card" aria-label="Editable text">You can edit this text. Try typing...</div>
+
+            <h3>Web Component (Shadow DOM)</h3>
+            <fancy-card title="Hello Web Component"></fancy-card>
+        </section>
+
+    </main>
+
+    <footer>
+        <small>Demonstration only — HTML5 features collection.</small>
+    </footer>
+
+    <script>
+        // ---------- Canvas drawing ----------
+        (function(){
+            const c = document.getElementById('myCanvas');
+            const ctx = c.getContext('2d');
+            // scale for devices (crisp)
+            const dpr = window.devicePixelRatio || 1;
+            const w = c.width, h = c.height;
+            c.style.width = w + 'px';
+            c.style.height = h + 'px';
+            c.width = w * dpr;
+            c.height = h * dpr;
+            ctx.scale(dpr, dpr);
+            // simple gradient and text
+            const g = ctx.createLinearGradient(0,0,w,0);
+            g.addColorStop(0, '#48a'); g.addColorStop(1, '#6a8');
+            ctx.fillStyle = g;
+            ctx.fillRect(0,0,w, h);
+            ctx.fillStyle = '#fff';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('Canvas: 2D drawing', 12, 34);
+            ctx.fillStyle = 'rgba(255,255,255,0.25)';
+            ctx.fillRect(12,48,120,40);
+        })();
+
+        // ---------- Simple form behavior ----------
+        const form = document.getElementById('sampleForm');
+        const output = form.querySelector('output[name="result"]');
+        const prog = document.getElementById('formProgress');
+        const level = document.getElementById('level');
+
+        level.addEventListener('input', () => {
+            prog.value = level.value;
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = new FormData(form);
+            const name = data.get('name') || '—';
+            output.value = `Submitted: ${name}`;
+            // store name in localStorage as example
+            localStorage.setItem('demo:name', name);
+            // show template
+            const tpl = document.getElementById('thankTpl').content.cloneNode(true);
+            tpl.querySelector('.u-name').textContent = name;
+            form.appendChild(tpl);
+        });
+
+        // ---------- Template cloning example ----------
+        (function(){
+            const tpl = document.getElementById('thankTpl');
+            // Not auto-cloned; used after submit above.
+        })();
+
+        // ---------- Local & Session Storage ----------
+        const saveBtn = document.getElementById('saveName');
+        const clearBtn = document.getElementById('clearName');
+        const nameStorage = document.getElementById('nameStorage');
+        const savedName = document.getElementById('savedName');
+
+        function renderStored() {
+            const v = localStorage.getItem('demo:quickname');
+            savedName.textContent = v ? `Stored: ${v}` : 'No name stored';
+        }
+        renderStored();
+
+        saveBtn.addEventListener('click', () => {
+            localStorage.setItem('demo:quickname', nameStorage.value || '');
+            sessionStorage.setItem('demo:sessionAt', new Date().toISOString());
+            renderStored();
+        });
+        clearBtn.addEventListener('click', () => {
+            localStorage.removeItem('demo:quickname');
+            renderStored();
+        });
+
+        // ---------- Geolocation ----------
+        document.getElementById('locBtn').addEventListener('click', () => {
+            const out = document.getElementById('locResult');
+            if (!navigator.geolocation) { out.textContent = 'Geolocation not supported'; return; }
+            out.textContent = 'Locating…';
+            navigator.geolocation.getCurrentPosition((pos) => {
+                out.textContent = `Lat: ${pos.coords.latitude.toFixed(5)} Lon: ${pos.coords.longitude.toFixed(5)} (accuracy ${pos.coords.accuracy}m)`;
+            }, (err) => {
+                out.textContent = 'Error: ' + err.message;
+            }, {timeout: 10000});
+        });
+
+        // ---------- Drag & Drop ----------
+        const dragMe = document.getElementById('dragMe');
+        const dropZone = document.getElementById('dropZone');
+        dragMe.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', 'This came from the draggable element');
+            dragMe.setAttribute('aria-grabbed', 'true');
+        });
+        dragMe.addEventListener('dragend', () => dragMe.setAttribute('aria-grabbed', 'false'));
+
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = '#48a'; });
+        dropZone.addEventListener('dragleave', () => dropZone.style.borderColor = '#bbb');
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#bbb';
+            const txt = e.dataTransfer.getData('text/plain');
+            dropZone.textContent = 'Dropped: ' + (txt || 'unknown payload');
+        });
+
+        // ---------- Web Component (simple) ----------
+        class FancyCard extends HTMLElement {
+            constructor() {
+                super();
+                const shadow = this.attachShadow({mode:'open'});
+                const wrapper = document.createElement('div');
+                wrapper.setAttribute('style','display:block;border:1px solid #ddd;padding:.6rem;border-radius:6px;background:#fff;');
+                const title = this.getAttribute('title') || 'Card';
+                wrapper.innerHTML = `<strong>${title}</strong><p><slot>Default slot content</slot></p>`;
+                shadow.appendChild(wrapper);
+            }
+        }
+        customElements.define('fancy-card', FancyCard);
+
+        // ---------- Accessibility: keyboard friendly small helper ----------
+        // (example: allow drag element to be focusable)
+        dragMe.tabIndex = 0;
+        dragMe.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') alert('Activated via keyboard (example behavior)');
+        });
+
+        // ---------- Feature detection example ----------
+        console.log('Supports Web Components?', !!window.customElements, 'Supports localStorage?', !!window.localStorage);
+
+    </script>
+</body>
+</html>
